@@ -82,7 +82,7 @@ A fresh saved configuration has no chosen roles. Before setup, missing scalar ro
 - Python 3.11+ for agent registration, using its standard-library TOML parser. Setup uses `python3` by default and can select another existing interpreter.
 - An installed, authenticated Claude Code CLI 2.1.280+ only when you select Claude workers. Setup checks CLI capabilities; detection alone does not establish model access.
 - Bun 1.2+ for the PR watcher helper. Its first use installs locked dependencies in a cache outside the plugin and may need network access. GitHub PR workflows also need an authenticated GitHub CLI (`gh`).
-- Optional TLA+ statechart checks need Java and TLC. The first real check uses mise to install pinned tools unless existing tools are supplied. SVG rendering uses Pele separately. See the [statechart skill](plugin/skills/statechart/SKILL.md) for its commands and limits.
+- Optional statechart checks need Java and TLC for a TLA+ model, or Lean v4.34.1 for a Lean 4 proof. The first real check uses mise to install pinned tools unless existing tools are supplied. SVG rendering uses Pele separately. See the [statechart skill](plugin/skills/statechart/SKILL.md) for its commands and limits.
 
 </details>
 

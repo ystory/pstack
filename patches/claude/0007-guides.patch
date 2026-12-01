@@ -123,7 +123,7 @@ index c581355..37824d2 100644
 -Next: [Route work through `/poteto-mode`](./02-poteto-mode.md).
 +Next, [Route work through poteto-mode](02-poteto-mode.md).
 diff --git a/docs/guide/02-poteto-mode.md b/docs/guide/02-poteto-mode.md
-index 5b78906..8ce1c48 100644
+index 665f935..658c705 100644
 --- a/docs/guide/02-poteto-mode.md
 +++ b/docs/guide/02-poteto-mode.md
 @@ -1,8 +1,8 @@
@@ -156,7 +156,7 @@ index 5b78906..8ce1c48 100644
  ```
  
  Two things are worth leaving out:
-@@ -61,25 +61,25 @@ Two things are worth leaving out:
+@@ -61,18 +61,18 @@ Two things are worth leaving out:
  For a noisy report, such as a long thread or a vague bug, make the restatement the first step:
  
  ```text
@@ -178,8 +178,9 @@ index 5b78906..8ce1c48 100644
 -The agent says what a top professional would do that you didn't ask for, the rawest material they would start from, the methods and tools they would use, and what other than you or the agent would show the result is right. Then it rewrites your prompt to ask for exactly that, deeper but not bigger. The rewrite asks the agent to prototype any choice an experiment can settle and to recommend an option from what it observed, and it leaves product and preference choices to you. It doesn't do the task. Read the rewrite, then send it, for example with `/poteto-mode`.
 +The agent says what a top professional would do that you didn't ask for, the rawest material they would start from, the methods and tools they would use, and what other than you or the agent would show the result is right. Then it rewrites your prompt to ask for exactly that, deeper but not bigger. The rewrite asks the agent to prototype any choice an experiment can settle and to recommend an option from what it observed, and it leaves product and preference choices to you. It doesn't do the task. Read the rewrite, then send it, for example with `/pstack-cc:poteto-mode`.
  
- ## Follow up short
+ When you can't name what you're after, run [`/reframe`](../../skills/reframe/SKILL.md) on your own description and files first:
  
+@@ -87,7 +87,7 @@ The agent gives 8 to 12 expert terms, ranked by how much each would change what
  When the conversation already carries the context, the prompt shrinks to almost nothing. All of these are enough:
  
  ```text
@@ -188,7 +189,7 @@ index 5b78906..8ce1c48 100644
  ```
  
  ```text
-@@ -90,26 +90,26 @@ continue
+@@ -98,26 +98,26 @@ continue
  keep going until done
  ```
  
@@ -221,7 +222,7 @@ index 5b78906..8ce1c48 100644
  ```
  
  Each task in its own branch and worktree means no agent stomps another's files. Worktrees cost disk and machine resources, so a laptop runs only a handful at once. The [Opening a PR playbook](../../skills/poteto-mode/playbooks/opening-a-pr.md) already works from a worktree for code changes, so mostly you only say this when a specific base or location matters.
-@@ -117,7 +117,7 @@ Each task in its own branch and worktree means no agent stomps another's files.
+@@ -125,7 +125,7 @@ Each task in its own branch and worktree means no agent stomps another's files.
  Worktrees accumulate. When disk gets tight, ask:
  
  ```text
@@ -230,7 +231,7 @@ index 5b78906..8ce1c48 100644
  ```
  
  The [Worktree cleanup playbook](../../skills/poteto-mode/playbooks/worktree-cleanup.md) classifies every worktree by merge state, uncommitted work, and which chats still touch it. It deletes only what that evidence clears and pauses for your call on anything holding uncommitted work.
-@@ -127,12 +127,12 @@ The [Worktree cleanup playbook](../../skills/poteto-mode/playbooks/worktree-clea
+@@ -135,12 +135,12 @@ The [Worktree cleanup playbook](../../skills/poteto-mode/playbooks/worktree-clea
  When you step away, say what done means and go:
  
  ```text
@@ -603,7 +604,7 @@ index ce191d1..c6ec7f9 100644
  **Pitfall:** cleanup is not optional polish. A diff with narrating comments and defensive dead weight reads as unfinished to reviewers, and the extra code is where the next bug hides. If the diff feels padded, say `deslop it` before you commit, not after review calls it out.
  
 diff --git a/docs/guide/06-verify-and-ship.md b/docs/guide/06-verify-and-ship.md
-index 8ee5ca6..513c3a4 100644
+index 13d0537..513c3a4 100644
 --- a/docs/guide/06-verify-and-ship.md
 +++ b/docs/guide/06-verify-and-ship.md
 @@ -11,7 +11,7 @@ Verification is the slowest step in most agent work, because it's the step that
@@ -721,7 +722,7 @@ index 8ee5ca6..513c3a4 100644
 +/pstack-cc:statechart what the user sees when they edit a note offline
  ```
  
--[`/statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug.
+-[`/statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug. It also compiles a Lean 4 proof into a lemma dependency flowchart and proof tree, flagging unproven gaps, failing steps, native code, and custom axioms.
 +[`/pstack-cc:statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug.
  
  ## Open the PR

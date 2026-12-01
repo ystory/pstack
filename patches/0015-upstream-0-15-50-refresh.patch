@@ -1,0 +1,142 @@
+diff --git a/README.md b/README.md
+index 7b56ba2..4a6c137 100644
+--- a/README.md
++++ b/README.md
+@@ -129,7 +129,7 @@ $pstack-codex:interrogate review this pr.
+ | [`$pstack-codex:poteto-help`](./skills/poteto-help/SKILL.md) | you're new to pstack, or unsure which skill, playbook, or principle fits. finds out what you're trying to do, answers that part, and hands you a prompt to type. runs only when you type `$pstack-codex:poteto-help`. |
+ | [`$pstack-codex:in-your-own-words`](./skills/in-your-own-words/SKILL.md) | you want the agent to play back your goal and the problem before it starts. runs only when you type `$pstack-codex:in-your-own-words`. |
+ | [`$pstack-codex:sharpen`](./skills/sharpen/SKILL.md) | you want a prompt made deeper, not bigger, before you send it: what a top professional would do that you didn't ask for, the raw material they'd start from, their methods and tools, and an outside check that the result is right. hands back the rewritten prompt, which asks the agent to prototype any choice an experiment can settle and leaves product and preference choices to you. doesn't do the task. runs only when you type `$pstack-codex:sharpen`. |
+-| [`/reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `/reframe`. |
++| [`$pstack-codex:reframe`](./skills/reframe/SKILL.md) | you can't name what you're building, so you can't ask an agent for it clearly. starts from your files and your own words. if they could describe more than one problem, it lists the two or three it could be, with the sign that tells each apart, and picks the likeliest. then it gives 8 to 12 expert terms ranked by how much they'd change what you build, each tied to the part of your description it names and to a real project whose link it checked. borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, says where each analogy breaks, then rewrites your description with the new words. runs only when you type `$pstack-codex:reframe`. |
+ | [`$pstack-codex:how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
+ | [`$pstack-codex:why`](./skills/why/SKILL.md) | you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
+ | [`$pstack-codex:recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
+@@ -156,7 +156,7 @@ $pstack-codex:interrogate review this pr.
+ | [`$pstack-codex:maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
+ | [`$pstack-codex:create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
+ | [`$pstack-codex:maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code. |
+-| [`$pstack-codex:statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior needs to see it, not read a spec. checks a tla+ model, draws what the user sees as a mermaid statechart, marks each state that breaks a rule, and gives the shortest path to each one. |
++| [`$pstack-codex:statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
+ | [`$pstack-codex:unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
+ | [`$pstack-codex:bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
+ | [`$pstack-codex:technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
+diff --git a/docs/guide/02-poteto-mode.md b/docs/guide/02-poteto-mode.md
+index 483d907..0b745b1 100644
+--- a/docs/guide/02-poteto-mode.md
++++ b/docs/guide/02-poteto-mode.md
+@@ -74,13 +74,13 @@ $pstack-codex:sharpen write a migration guide for the v2 config format.
+ 
+ The agent says what a top professional would do that you didn't ask for, the rawest material they would start from, the methods and tools they would use, and what other than you or the agent would show the result is right. Then it rewrites your prompt to ask for exactly that, deeper but not bigger. The rewrite asks the agent to prototype any choice an experiment can settle and to recommend an option from what it observed, and it leaves product and preference choices to you. It doesn't do the task. Read the rewrite, then send it, for example with `$pstack-codex:poteto-mode`.
+ 
+-When you can't name what you're after, run [`/reframe`](../../skills/reframe/SKILL.md) on your own description and files first:
++When you can't name what you're after, run [`$pstack-codex:reframe`](../../skills/reframe/SKILL.md) on your own description and files first:
+ 
+ ```text
+-/reframe the settings page saves some fields right away and others only on submit, and people lose edits.
++$pstack-codex:reframe the settings page saves some fields right away and others only on submit, and people lose edits.
+ ```
+ 
+-The agent gives 8 to 12 expert terms, ranked by how much each would change what you build. Each comes with the part of your description it names, a real project that uses it, with the link checked, and what it lets you ask an agent for. It also borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, and says where each analogy breaks. Then it rewrites your description with the new words. Send the rewrite, or run `/sharpen` on it.
++The agent gives 8 to 12 expert terms, ranked by how much each would change what you build. Each comes with the part of your description it names, a real project that uses it, with the link checked, and what it lets you ask an agent for. It also borrows terms from 2 or 3 neighboring fields that solved the same problem under other names, and says where each analogy breaks. Then it rewrites your description with the new words. Send the rewrite, or run `$pstack-codex:sharpen` on it.
+ 
+ ## Follow up short
+ 
+diff --git a/docs/guide/06-verify-and-ship.md b/docs/guide/06-verify-and-ship.md
+index 22f0d88..f252dc0 100644
+--- a/docs/guide/06-verify-and-ship.md
++++ b/docs/guide/06-verify-and-ship.md
+@@ -123,7 +123,7 @@ A counterexample in model terms convinces you. The PM or designer who owns the b
+ $pstack-codex:statechart what the user sees when they edit a note offline
+ ```
+ 
+-[`$pstack-codex:statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug.
++[`$pstack-codex:statechart`](../../skills/statechart/SKILL.md) draws a Mermaid statechart of what the user sees, generated from a TLA+ model, so the picture and the checked model can't drift apart. The reader's rules ("you never see Synced while you're offline") become invariants. The chart marks each state that breaks a rule, and the report gives the shortest path to it in the reader's words. Before the hand-off, the agent reproduces each bug path in the real code, so a modeling error doesn't reach the reader as a bug. It also compiles a Lean 4 proof into a lemma dependency flowchart and proof tree, flagging unproven gaps, failing steps, native code, and custom axioms.
+ 
+ ## Open the PR
+ 
+diff --git a/plugin.json b/plugin.json
+index 0cb0f2b..f6c37a1 100644
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "pstack-codex",
+-  "version": "0.1.0-dev.23",
++  "version": "0.1.0-dev.24",
+   "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+   "author": {
+     "name": "Lauren Tan"
+diff --git a/skills/poteto-help/SKILL.md b/skills/poteto-help/SKILL.md
+index 0102635..86c29ca 100644
+--- a/skills/poteto-help/SKILL.md
++++ b/skills/poteto-help/SKILL.md
+@@ -64,6 +64,7 @@ The default answer is `$pstack-codex:poteto-mode`, which runs most of the others
+ | Do any non-trivial task with rigor | [`$pstack-codex:poteto-mode`](../poteto-mode/SKILL.md) |
+ | Check that the agent understood their goal and the problem before it starts | [`$pstack-codex:in-your-own-words`](../in-your-own-words/SKILL.md) |
+ | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`$pstack-codex:sharpen`](../sharpen/SKILL.md) |
++| Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`$pstack-codex:reframe`](../reframe/SKILL.md) |
+ | Know how code works now, or where new code should live | [`$pstack-codex:how`](../how/SKILL.md) |
+ | Know why code is shaped this way, or where a number came from | [`$pstack-codex:why`](../why/SKILL.md) |
+ | Understand a change or subsystem, explained plainly | [`$pstack-codex:teach`](../teach/SKILL.md) |
+@@ -85,7 +86,7 @@ The default answer is `$pstack-codex:poteto-mode`, which runs most of the others
+ | Bring a verification skill and its feature map back in line with the app | [`$pstack-codex:maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
+ | Formally verify a race, invariant, or other property that tests rarely reach | [`$pstack-codex:create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
+ | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`$pstack-codex:maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
+-| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`$pstack-codex:statechart`](../statechart/SKILL.md) |
++| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`$pstack-codex:statechart`](../statechart/SKILL.md) |
+ | Vet a performance number before reporting or acting on it | [`$pstack-codex:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
+ | Run a large or cross-cutting change, or one to review after stepping away | [`$pstack-codex:figure-it-out`](../figure-it-out/SKILL.md) |
+ | Keep a decision log during a run, and review it afterward | [`$pstack-codex:show-me-your-work`](../show-me-your-work/SKILL.md) |
+diff --git a/skills/reframe/agents/openai.yaml b/skills/reframe/agents/openai.yaml
+new file mode 100644
+index 0000000..e127048
+--- /dev/null
++++ b/skills/reframe/agents/openai.yaml
+@@ -0,0 +1,5 @@
++interface:
++  display_name: "reframe"
++  short_description: "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe."
++policy:
++  allow_implicit_invocation: false
+diff --git a/skills/statechart/SKILL.md b/skills/statechart/SKILL.md
+index 700c456..42d8677 100644
+--- a/skills/statechart/SKILL.md
++++ b/skills/statechart/SKILL.md
+@@ -10,14 +10,14 @@ Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the
+ 
+ ## Run
+ 
+-`scripts/statechart` runs `scripts/statechart.ts` with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later. The first positional argument picks TLA+ or Lean 4 mode. `--out DIR` must be new or empty in both modes.
++`scripts/statechart` runs `scripts/statechart.ts` with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later. The first positional argument picks TLA+ or Lean 4 mode. `--out DIR` must be new or empty in both modes. Resolve `<skill dir>` from this installed `SKILL.md` to an absolute path.
+ 
+ ### TLA+ models
+ 
+ Work in a scratch folder outside the repo, write a TLA+ spec and its config, and run:
+ 
+ ```sh
+-<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
++"<skill dir>/scripts/statechart" SPEC.tla [--config FILE] [--view FILE] [--out DIR]
+ ```
+ 
+ The first TLA+ run installs TLC and Java with mise and needs network access. `--tactics` applies only to `.lean` files and exits 2 on `.tla` inputs.
+@@ -27,7 +27,7 @@ The first TLA+ run installs TLC and Java with mise and needs network access. `--
+ Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`:
+ 
+ ```sh
+-<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
++"<skill dir>/scripts/statechart" FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+ ```
+ 
+ - `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and non-theorem definitions exit 2.
+diff --git a/skills/statechart/agents/openai.yaml b/skills/statechart/agents/openai.yaml
+index 77e2199..0590eb5 100644
+--- a/skills/statechart/agents/openai.yaml
++++ b/skills/statechart/agents/openai.yaml
+@@ -1,5 +1,5 @@
+ interface:
+   display_name: "statechart"
+-  short_description: "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states."
++  short_description: "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart."
+ policy:
+   allow_implicit_invocation: false

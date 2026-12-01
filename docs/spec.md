@@ -97,6 +97,14 @@ Earlier patches keep their own changes, moved onto the new source. The adaptatio
 
 This update adds no tested Codex version and no live runtime evidence. Its checks are source inspection and automated fixtures.
 
+### Workflow changes in pstack 0.15.50
+
+The new explicit-only `reframe` skill teaches the expert terms for what the user is building, checks each cited link, and rewrites the user's description with those terms. It starts no subagent and has no delegation site. Codex gets its invocation metadata in `agents/openai.yaml`, and both hosts ship its `SKILL.md` unchanged.
+
+Statechart now also compiles a Lean 4 proof into a lemma dependency chart and a proof tree, and marks unproven gaps, failing steps, native code, and custom axioms. It supports only Lean v4.34.1. When neither `LEAN_SYSROOT` nor `PATH` supplies that version, the first Lean run installs it with mise from the official release with a pinned checksum. Both hosts keep the existing statechart mapping, which resolves `<skill dir>` to an absolute path and quotes the command path. That sentence now covers both the TLA+ and the Lean command.
+
+The adaptation changes this update needed are in Codex `0015-upstream-0-15-50-refresh.patch` and Claude `0050-upstream-0-15-50-refresh.patch`. They carry the host skill names in the new guide and help lines, the Codex statechart and reframe invocation metadata, the statechart mapping, and the plugin versions. This update adds no tested Codex version and no live runtime evidence. Its checks are source inspection and automated fixtures, and no live Lean run took place.
+
 ### Setup and ownership
 
 Setup stores role preferences under `$CODEX_HOME/pstack-codex/`, defaulting to `~/.codex/pstack-codex/`. Native and mixed preferences use one current schema 1. The new identity supplies no old-state reader, old-name alias, or automatic migration. An old install must unregister through its own setup and be removed before a fresh install.

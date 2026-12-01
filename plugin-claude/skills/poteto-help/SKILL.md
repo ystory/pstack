@@ -62,6 +62,7 @@ The default answer is `/pstack-cc:poteto-mode`, which runs most of the others wh
 | Do any non-trivial task with rigor | [`/pstack-cc:poteto-mode`](../poteto-mode/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`/pstack-cc:in-your-own-words`](../in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/pstack-cc:sharpen`](../sharpen/SKILL.md) |
+| Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/pstack-cc:reframe`](../reframe/SKILL.md) |
 | Know how code works now, or where new code should live | [`/pstack-cc:how`](../how/SKILL.md) |
 | Know why code is shaped this way, or where a number came from | [`/pstack-cc:why`](../why/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/pstack-cc:teach`](../teach/SKILL.md) |
@@ -83,7 +84,7 @@ The default answer is `/pstack-cc:poteto-mode`, which runs most of the others wh
 | Bring a verification skill and its feature map back in line with the app | [`/pstack-cc:maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |
 | Formally verify a race, invariant, or other property that tests rarely reach | [`/pstack-cc:create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |
 | Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/pstack-cc:maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |
-| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/pstack-cc:statechart`](../statechart/SKILL.md) |
+| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/pstack-cc:statechart`](../statechart/SKILL.md) |
 | Vet a performance number before reporting or acting on it | [`/pstack-cc:benchmark-checklist`](../benchmark-checklist/SKILL.md) |
 | Run a large or cross-cutting change, or one to review after stepping away | [`/pstack-cc:figure-it-out`](../figure-it-out/SKILL.md) |
 | Keep a decision log during a run, and review it afterward | [`/pstack-cc:show-me-your-work`](../show-me-your-work/SKILL.md) |

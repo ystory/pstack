@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index 6f79631..07f0f82 100644
+index 13d8f6d..89b0b3e 100644
 --- a/README.md
 +++ b/README.md
 @@ -42,7 +42,7 @@ two steps:
@@ -39,7 +39,7 @@ index 6d0c1f7..4aa371a 100644
  From here you can type normal follow-ups to continue the task. Include `$pstack-codex:poteto-mode` again when you want to select it explicitly. Codex uses [skill mentions](https://learn.chatgpt.com/docs/skills-and-plugins#use-skills-for-repeatable-work); the mention selects a skill for the request. If you want a standing project instruction for new chats, ask the agent to add it to your project's `AGENTS.md` and review that instruction before activating it.
  
 diff --git a/docs/guide/02-poteto-mode.md b/docs/guide/02-poteto-mode.md
-index 90cf15f..56c59bf 100644
+index fae0190..483d907 100644
 --- a/docs/guide/02-poteto-mode.md
 +++ b/docs/guide/02-poteto-mode.md
 @@ -1,6 +1,6 @@
@@ -108,7 +108,7 @@ index 92b32fc..c70c019 100644
  Keep the host awake and available for the work to run. Worktrees preserve files, but they do not provide a separate VM or a remote machine that keeps working when your laptop sleeps. After a restart, the coordinator reads its saved state, checks which agents and watchers survived, and starts replacements only for work you asked to continue.
  
 diff --git a/docs/guide/09-make-it-yours.md b/docs/guide/09-make-it-yours.md
-index 320375a..497ba56 100644
+index baf6ea6..342793a 100644
 --- a/docs/guide/09-make-it-yours.md
 +++ b/docs/guide/09-make-it-yours.md
 @@ -28,7 +28,7 @@ Right after a task that taught you something, run:
@@ -309,18 +309,18 @@ index 973f99b..f3c4884 100644
  4. Verify on the same surface. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.
  5. Stage the commits so the failing repro lands before the fix in git history. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
 diff --git a/skills/poteto-mode/playbooks/eval.md b/skills/poteto-mode/playbooks/eval.md
-index a4e2e18..aafe87f 100644
+index 748393d..e36a872 100644
 --- a/skills/poteto-mode/playbooks/eval.md
 +++ b/skills/poteto-mode/playbooks/eval.md
 @@ -17,7 +17,7 @@
- 1. **Frame.** State what variant is under test and what behavior counts as success. Write the rubric (3-6 concrete criteria) for the judge only. Hold it back from candidates.
+ 1. **Frame and preregister.** Freeze the variants, tasks, grading checks, exclusion rule, and promote threshold before running. Pair the variant against an unmodified control arm on identical `(task, model)` cells. Add a negative-control task when the edit could over-trigger or bloat unrelated work. For multi-part edits, run an ablation (minimal subset or leave-one-out) so dead clauses do not ride along. Define deterministic behavioral checks first; write a 3-6 criterion rubric only for subjective dimensions a judge must score, and hold both back from candidates.
  2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
- 3. **Author one organic prompt.** What a user would type. No leakage of what's being measured.
--4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.
+ 3. **Author organic prompts.** Use what a user would type. No leakage of what's being measured. Pilot baseline once to rule out ceiling or floor effects before scaling up.
+-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir with the same prompt per `(task, model)` cell. Run `k >= 2` independent trials per cell when stochastic variance could flip the verdict (report spread or `pass^k`, and call gaps inside noise inconclusive). Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results runs on `claude-opus-5-5-medium-fast`.
 +4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results uses the `swarm workers` selection at `medium` effort.
- 5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.
+ 5. **Grade deterministically first, then spawn one blinded judge** from a vendor other than yours, per the **arena** skill's Phase C (skip the judge when deterministic checks decide the outcome). Judge sees outputs by sanitized label and the subjective rubric only. Never a model name.
  6. **Verify the chain from transcripts, not self-report.** For native Codex candidates, read the exact chat UUID through the **recall** skill's project-scoped `codex-history.mjs` helper, scoped to its sanitized project. For Claude Code candidates, inspect the exact `sessionId` and the runner's `requestPath`, `promptPath`, and raw `stdoutPath` receipt for that sanitized project. Keep execution metadata outside the blinded judge inputs. Inspect complete instruction bodies in the actual input and files each candidate actually opened. Required bodies absent from the input still need real reads. Grade chain-following from the candidate's actions and code shape, never from delivery alone or the candidate's own claims.
- 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. Synthesize.
+ 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. When output quality is human-read prose or judgment, include blinded baseline-vs-variant pairs so the operator can judge quality directly. Synthesize.
 diff --git a/skills/poteto-mode/playbooks/feature.md b/skills/poteto-mode/playbooks/feature.md
 index 077cfdf..636fb84 100644
 --- a/skills/poteto-mode/playbooks/feature.md

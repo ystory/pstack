@@ -92,6 +92,7 @@ The default answer is `/pstack-cc:poteto-mode`, which runs most of the others wh
 | Turn their own working habits into a personal mode skill | [`/pstack-cc:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/pstack-cc:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/pstack-cc:correct`](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/pstack-cc:no-prose`](../no-prose/SKILL.md) |
 | Build a page whose buttons wake a configured Claude channel over a webhook | [`/pstack-cc:make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around pstack | `/pstack-cc:poteto-help` |
 
@@ -104,6 +105,7 @@ Close calls:
 - `/pstack-cc:interrogate` reviews the diff. `/pstack-cc:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/pstack-cc:recall` rebuilds context across recent chats. `/pstack-cc:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `/pstack-cc:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+- `/pstack-cc:correct` starts from recurring agent mistakes and encodes fixes. `/pstack-cc:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Not in pstack:
 

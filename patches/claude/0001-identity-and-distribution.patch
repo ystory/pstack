@@ -23,14 +23,14 @@ index 0000000..6f664bb
 +}
 diff --git a/.cursor-plugin/plugin.json b/.cursor-plugin/plugin.json
 deleted file mode 100644
-index eb557d8..0000000
+index 5d0e628..0000000
 --- a/.cursor-plugin/plugin.json
 +++ /dev/null
 @@ -1,31 +0,0 @@
 -{
 -	"name": "pstack",
 -	"displayName": "pstack",
--	"version": "0.15.50",
+-	"version": "0.15.51",
 -	"description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
 -	"author": {
 -		"name": "Lauren Tan"
@@ -59,10 +59,10 @@ index eb557d8..0000000
 -	"agents": "./agents/"
 -}
 diff --git a/README.md b/README.md
-index cbf5488..2053e4f 100644
+index 487a3e1..2053e4f 100644
 --- a/README.md
 +++ b/README.md
-@@ -1,291 +1,43 @@
+@@ -1,293 +1,43 @@
 -# pstack
 +# pstack for Claude Code
  
@@ -218,6 +218,7 @@ index cbf5488..2053e4f 100644
 -| [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. detects your models and writes a config rule. |
 -| [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 -| [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
+-| [`/no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
 -| [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 -| [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 -| [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
@@ -284,6 +285,7 @@ index cbf5488..2053e4f 100644
 -reflect:           /reflect that took too long. capture what we learned so the next run doesn't
 -                   repeat it.
 -correct:           /correct
+-no-prose:          /no-prose
 -show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
 -automate-me:       /automate-me
 -help:              /poteto-help which skill should i use to review this branch?
@@ -406,14 +408,14 @@ index 0000000..e030790
 +SOFTWARE.
 diff --git a/plugin.json b/plugin.json
 deleted file mode 100644
-index 1e3a086..0000000
+index 23a5e84..0000000
 --- a/plugin.json
 +++ /dev/null
 @@ -1,21 +0,0 @@
 -{
 -  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 -  "name": "pstack",
--  "version": "0.15.50",
+-  "version": "0.15.51",
 -  "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
 -  "author": {
 -    "name": "Lauren Tan"

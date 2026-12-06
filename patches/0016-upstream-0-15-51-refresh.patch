@@ -1,0 +1,126 @@
+diff --git a/README.md b/README.md
+index 00d30b3..d1d5579 100644
+--- a/README.md
++++ b/README.md
+@@ -145,7 +145,7 @@ $pstack-codex:interrogate review this pr.
+ | [`$pstack-codex:setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. detects your models and writes a config rule. |
+ | [`$pstack-codex:reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
+ | [`$pstack-codex:correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
+-| [`/no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
++| [`$pstack-codex:no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
+ | [`$pstack-codex:teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
+ | [`$pstack-codex:tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
+ | [`$pstack-codex:benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
+@@ -206,7 +206,7 @@ unslop:            can we unslop and tighten the new changes?
+ reflect:           $pstack-codex:reflect that took too long. capture what we learned so the next run doesn't
+                    repeat it.
+ correct:           $pstack-codex:correct
+-no-prose:          /no-prose
++no-prose:          $pstack-codex:no-prose
+ show-me-your-work: $pstack-codex:show-me-your-work keep a decision trail i can review when i'm back.
+ automate-me:       $pstack-codex:automate-me
+ help:              $pstack-codex:poteto-help which skill should i use to review this branch?
+diff --git a/docs/guide/09-make-it-yours.md b/docs/guide/09-make-it-yours.md
+index 342793a..bf90f8b 100644
+--- a/docs/guide/09-make-it-yours.md
++++ b/docs/guide/09-make-it-yours.md
+@@ -49,15 +49,15 @@ It reads recent commits, reverts, review comments, and comments that explain wor
+ 
+ Run it with no argument and it finds the classes from history on its own. `$pstack-codex:reflect` and `$pstack-codex:correct` split the work. `$pstack-codex:reflect` improves skills from one session. `$pstack-codex:correct` changes the repo so a mistake class can't come back. Pair it with `$pstack-codex:architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
+ 
+-## Prune agent-facing prose with `/no-prose`
++## Prune agent-facing prose with no-prose
+ 
+ ```text
+-/no-prose
++$pstack-codex:no-prose
+ ```
+ 
+-[`/no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs), encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
++[`$pstack-codex:no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs), encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
+ 
+-`/correct` and `/no-prose` split the work. `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
++`$pstack-codex:correct` and `$pstack-codex:no-prose` split the work. `$pstack-codex:correct` starts from recurring agent mistakes and encodes fixes. `$pstack-codex:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+ 
+ ## Author a focused skill
+ 
+diff --git a/plugin.json b/plugin.json
+index f6c37a1..7927829 100644
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "pstack-codex",
+-  "version": "0.1.0-dev.24",
++  "version": "0.1.0-dev.25",
+   "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+   "author": {
+     "name": "Lauren Tan"
+diff --git a/skills/no-prose/agents/openai.yaml b/skills/no-prose/agents/openai.yaml
+new file mode 100644
+index 0000000..af5bda2
+--- /dev/null
++++ b/skills/no-prose/agents/openai.yaml
+@@ -0,0 +1,5 @@
++interface:
++  display_name: "no-prose"
++  short_description: "Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. Use for /no-prose."
++policy:
++  allow_implicit_invocation: false
+diff --git a/skills/poteto-help/SKILL.md b/skills/poteto-help/SKILL.md
+index 86c29ca..81b8b2d 100644
+--- a/skills/poteto-help/SKILL.md
++++ b/skills/poteto-help/SKILL.md
+@@ -94,6 +94,7 @@ The default answer is `$pstack-codex:poteto-mode`, which runs most of the others
+ | Turn their own working habits into a personal mode skill | [`$pstack-codex:automate-me`](../automate-me/SKILL.md) |
+ | Turn what a finished task taught into skill edits | [`$pstack-codex:reflect`](../reflect/SKILL.md) |
+ | Stop agents from repeating the same mistakes in this repo | [`$pstack-codex:correct`](../correct/SKILL.md) |
++| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`$pstack-codex:no-prose`](../no-prose/SKILL.md) |
+ | Build a page whose buttons wake a Grok Bot over a webhook | [`$pstack-codex:make-bot-ui`](../make-bot-ui/SKILL.md) |
+ | Find their way around pstack | `$pstack-codex:poteto-help` |
+ 
+@@ -106,6 +107,7 @@ Close calls:
+ - `$pstack-codex:interrogate` reviews the diff. `$pstack-codex:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
+ - `$pstack-codex:recall` rebuilds context across recent chats. `$pstack-codex:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
+ - `$pstack-codex:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
++- `$pstack-codex:correct` starts from recurring agent mistakes and encodes fixes. `$pstack-codex:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+ 
+ Companion bindings:
+ 
+diff --git a/skills/poteto-help/references/recipes.md b/skills/poteto-help/references/recipes.md
+index 97a754a..895d40a 100644
+--- a/skills/poteto-help/references/recipes.md
++++ b/skills/poteto-help/references/recipes.md
+@@ -7,6 +7,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
+ - `$pstack-codex:poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
+ - `$pstack-codex:in-your-own-words <long or messy ask>`
+ - `$pstack-codex:sharpen <the prompt you're about to send>`
++- `$pstack-codex:reframe <what you're building, in your own words>`
+ - `$pstack-codex:poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
+ - `use $pstack-codex:how to understand <subsystem>. then use $pstack-codex:why to find out why it broke recently.`
+ - `$pstack-codex:recall my work on <topic> from last week, then read <issue>.`
+@@ -34,6 +35,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
+ ## Review and ship
+ 
+ - `$pstack-codex:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
++- `$pstack-codex:no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
+ - `$pstack-codex:create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `$pstack-codex:maintain-formal-verification-skill`.
+ - `$pstack-codex:swarm check every package under <dir> against its check script. one worker per package. one report.`
+ - `$pstack-codex:poteto-mode open the pr. small ordered commits, evidence in the description.`
+diff --git a/skills/poteto-mode/playbooks/eval.md b/skills/poteto-mode/playbooks/eval.md
+index e36a872..343cb70 100644
+--- a/skills/poteto-mode/playbooks/eval.md
++++ b/skills/poteto-mode/playbooks/eval.md
+@@ -17,9 +17,9 @@
+ 1. **Frame and preregister.** Freeze the variants, tasks, grading checks, exclusion rule, and promote threshold before running. Pair the variant against an unmodified control arm on identical `(task, model)` cells. Add a negative-control task when the edit could over-trigger or bloat unrelated work. For multi-part edits, run an ablation (minimal subset or leave-one-out) so dead clauses do not ride along. Define deterministic behavioral checks first; write a 3-6 criterion rubric only for subjective dimensions a judge must score, and hold both back from candidates.
+ 2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
+ 3. **Author organic prompts.** Use what a user would type. No leakage of what's being measured. Pilot baseline once to rule out ceiling or floor effects before scaling up.
+-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results uses the `swarm workers` selection at `medium` effort.
++4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir with the same prompt per `(task, model)` cell. Run `k >= 2` independent trials per cell when stochastic variance could flip the verdict (report spread or `pass^k`, and call gaps inside noise inconclusive). Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results uses the `swarm workers` selection at `medium` effort.
+ 5. **Grade deterministically first, then spawn one blinded judge** from a vendor other than yours, per the **arena** skill's Phase C (skip the judge when deterministic checks decide the outcome). Judge sees outputs by sanitized label and the subjective rubric only. Never a model name.
+-6. **Verify the chain from transcripts, not self-report.** For native Codex candidates, read the exact chat UUID through the **recall** skill's project-scoped `codex-history.mjs` helper, scoped to its sanitized project. For Claude Code candidates, inspect the exact `sessionId` and the runner's `requestPath`, `promptPath`, and raw `stdoutPath` receipt for that sanitized project. Keep execution metadata outside the blinded judge inputs. Inspect complete instruction bodies in the actual input and files each candidate actually opened. Required bodies absent from the input still need real reads. Grade chain-following from the candidate's actions and code shape, never from delivery alone or the candidate's own claims.
++6. **Verify manipulation adherence and zero contamination from transcripts, not self-report.** For native Codex candidates, read the exact chat UUID through the **recall** skill's project-scoped `codex-history.mjs` helper, scoped to its sanitized project. For Claude Code candidates, inspect the exact `sessionId` and the runner's `requestPath`, `promptPath`, and raw `stdoutPath` receipt for that sanitized project. Keep execution metadata outside the blinded judge inputs. Inspect complete instruction bodies in the actual input and files each candidate actually opened. Required bodies absent from the input still need real reads. Confirm treatment opened the variant and control never read sibling variants, git history, or other runs. Grade chain-following from the candidate's actions and output shape, never from delivery alone or self-report. When dropouts or non-adherence occur, report intention-to-treat totals over all assigned runs before any per-protocol slice.
+ 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. When output quality is human-read prose or judgment, include blinded baseline-vs-variant pairs so the operator can judge quality directly. Synthesize.
+ 
+ **Reply:** variant under test, checks and rubric, per-candidate notes, judge's verdict (if run), blinded pairs (when prose or judgment matters), your synthesis, and a recommendation for whether to promote, trim, or reject the variant.

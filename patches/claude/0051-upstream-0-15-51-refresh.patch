@@ -1,0 +1,92 @@
+diff --git a/.claude-plugin/plugin.json b/.claude-plugin/plugin.json
+index 3a9d45d..8a4a558 100644
+--- a/.claude-plugin/plugin.json
++++ b/.claude-plugin/plugin.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "pstack-cc",
+-  "version": "0.1.0-dev.48",
++  "version": "0.1.0-dev.49",
+   "description": "Unofficial Claude Code adaptation of Lauren Tan's pstack with setup-selected Claude and Codex workers.",
+   "author": {
+     "name": "pstack contributors"
+diff --git a/docs/guide/09-make-it-yours.md b/docs/guide/09-make-it-yours.md
+index 7628f1f..54ec9b9 100644
+--- a/docs/guide/09-make-it-yours.md
++++ b/docs/guide/09-make-it-yours.md
+@@ -49,15 +49,15 @@ It reads recent commits, reverts, review comments, and comments that explain wor
+ 
+ Run it with no argument and it finds the classes from history on its own. `/pstack-cc:reflect` and `/pstack-cc:correct` split the work. `/pstack-cc:reflect` improves skills from one session. `/pstack-cc:correct` changes the repo so a mistake class can't come back. Pair it with `/pstack-cc:architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
+ 
+-## Prune agent-facing prose with `/no-prose`
++## Prune agent-facing prose with `/pstack-cc:no-prose`
+ 
+ ```text
+-/no-prose
++/pstack-cc:no-prose
+ ```
+ 
+-[`/no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs), encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
++[`/pstack-cc:no-prose`](../../skills/no-prose/SKILL.md) audits unstructured agent-facing markdown in scope (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs), encodes mechanically enforceable claims as code, types, lints, or tests, and deletes claims that code or existing checks already enforce. If prose survives, it runs a 3-arm blinded ablation following the [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) and deletes any text that misses the pre-registered prune bar.
+ 
+-`/correct` and `/no-prose` split the work. `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
++`/pstack-cc:correct` and `/pstack-cc:no-prose` split the work. `/pstack-cc:correct` starts from recurring agent mistakes and encodes fixes. `/pstack-cc:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+ 
+ ## Author a focused skill
+ 
+diff --git a/skills/poteto-help/SKILL.md b/skills/poteto-help/SKILL.md
+index 56d7268..c1589fa 100644
+--- a/skills/poteto-help/SKILL.md
++++ b/skills/poteto-help/SKILL.md
+@@ -92,6 +92,7 @@ The default answer is `/pstack-cc:poteto-mode`, which runs most of the others wh
+ | Turn their own working habits into a personal mode skill | [`/pstack-cc:automate-me`](../automate-me/SKILL.md) |
+ | Turn what a finished task taught into skill edits | [`/pstack-cc:reflect`](../reflect/SKILL.md) |
+ | Stop agents from repeating the same mistakes in this repo | [`/pstack-cc:correct`](../correct/SKILL.md) |
++| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/pstack-cc:no-prose`](../no-prose/SKILL.md) |
+ | Build a page whose buttons wake a configured Claude channel over a webhook | [`/pstack-cc:make-bot-ui`](../make-bot-ui/SKILL.md) |
+ | Find their way around pstack | `/pstack-cc:poteto-help` |
+ 
+@@ -104,6 +105,7 @@ Close calls:
+ - `/pstack-cc:interrogate` reviews the diff. `/pstack-cc:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
+ - `/pstack-cc:recall` rebuilds context across recent chats. `/pstack-cc:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
+ - `/pstack-cc:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
++- `/pstack-cc:correct` starts from recurring agent mistakes and encodes fixes. `/pstack-cc:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
+ 
+ Not in pstack:
+ 
+diff --git a/skills/poteto-help/references/recipes.md b/skills/poteto-help/references/recipes.md
+index 4bd740c..b16c40a 100644
+--- a/skills/poteto-help/references/recipes.md
++++ b/skills/poteto-help/references/recipes.md
+@@ -7,6 +7,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
+ - `/pstack-cc:poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
+ - `/pstack-cc:in-your-own-words <long or messy ask>`
+ - `/pstack-cc:sharpen <the prompt you're about to send>`
++- `/pstack-cc:reframe <what you're building, in your own words>`
+ - `/pstack-cc:poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
+ - `use /pstack-cc:how to understand <subsystem>. then use /pstack-cc:why to find out why it broke recently.`
+ - `/pstack-cc:recall my work on <topic> from last week, then read <issue>.`
+@@ -34,6 +35,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
+ ## Review and ship
+ 
+ - `/pstack-cc:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
++- `/pstack-cc:no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
+ - `/pstack-cc:create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/pstack-cc:maintain-formal-verification-skill`.
+ - `/pstack-cc:swarm check every package under <dir> against its check script. one worker per package. one report.`
+ - `/pstack-cc:poteto-mode open the pr. small ordered commits, evidence in the description.`
+diff --git a/skills/poteto-mode/playbooks/eval.md b/skills/poteto-mode/playbooks/eval.md
+index f59daf6..6f37eac 100644
+--- a/skills/poteto-mode/playbooks/eval.md
++++ b/skills/poteto-mode/playbooks/eval.md
+@@ -19,9 +19,9 @@ Read [Claude Code execution](../references/execution.md) and resolve `arena runn
+ 1. **Frame and preregister.** Freeze the variants, tasks, grading checks, exclusion rule, and promote threshold before running. Pair the variant against an unmodified control arm on identical `(task, model)` cells. Add a negative-control task when the edit could over-trigger or bloat unrelated work. For multi-part edits, run an ablation (minimal subset or leave-one-out) so dead clauses do not ride along. Define deterministic behavioral checks first; write a 3-6 criterion rubric only for subjective dimensions a judge must score, and hold both back from candidates.
+ 2. **Set up sanitized environments.** Per-candidate working dir with the variant in place. Plant any context an organic task would have: a project skeleton, the skills the candidate would naturally read.
+ 3. **Author organic prompts.** Use what a user would type. No leakage of what's being measured. Pilot baseline once to rule out ceiling or floor effects before scaling up.
+-4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir. Same prompt to each. Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results uses the `swarm workers` selection at `medium` effort.
++4. **Spawn N parallel candidates** on different models per the **arena** skill's Phase B. Each works in its own sanitized dir with the same prompt per `(task, model)` cell. Run `k >= 2` independent trials per cell when stochastic variance could flip the verdict (report spread or `pass^k`, and call gaps inside noise inconclusive). Pick each subagent's reasoning level for the job, per the Subagents section. An agent that only dispatches, polls, or packs results uses the `swarm workers` selection at `medium` effort.
+ 5. **Grade deterministically first, then spawn one blinded judge** from a vendor other than yours, per the **arena** skill's Phase C (skip the judge when deterministic checks decide the outcome). Judge sees outputs by sanitized label and the subjective rubric only. Never a model name.
+-6. **Verify the chain from transcripts, not self-report.** Use [Claude history](../../recall/references/claude-history.md) to read each candidate's exact scoped transcript. For Codex candidates, inspect their assigned runner evidence and exact thread. Inspect complete instruction bodies in the actual input and files each candidate actually opened. Required bodies absent from the input still need real reads. Grade chain-following from the candidate's actions and code shape, never from delivery alone or the candidate's own claims. Keep unrelated projects outside the search.
++6. **Verify manipulation adherence and zero contamination from transcripts, not self-report.** Use [Claude history](../../recall/references/claude-history.md) to read each candidate's exact scoped transcript. For Codex candidates, inspect their assigned runner evidence and exact thread. Inspect complete instruction bodies in the actual input and files each candidate actually opened. Required bodies absent from the input still need real reads. Confirm treatment opened the variant and control never read sibling variants, git history, or other runs. Grade chain-following from the candidate's actions and output shape, never from delivery alone or self-report. When dropouts or non-adherence occur, report intention-to-treat totals over all assigned runs before any per-protocol slice. Keep unrelated projects outside the search.
+ 7. **Read every candidate output yourself** end to end. Compare to the judge's verdict. Disagreement means a model is biased or the rubric is ambiguous. When output quality is human-read prose or judgment, include blinded baseline-vs-variant pairs so the operator can judge quality directly. Synthesize.
+ 
+ **Reply:** variant under test, checks and rubric, per-candidate notes, judge's verdict (if run), blinded pairs (when prose or judgment matters), your synthesis, and a recommendation for whether to promote, trim, or reject the variant.

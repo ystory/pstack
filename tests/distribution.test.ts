@@ -678,12 +678,12 @@ test('candidate source-policy conflicts remain reviewable and never silently rei
   );
 });
 
-test('Codex invocation metadata mirrors all 58 upstream explicit-only flags without removing frontmatter', async () => {
+test('Codex invocation metadata mirrors all 59 upstream explicit-only flags without removing frontmatter', async () => {
   const project = path.resolve(import.meta.dirname, '..');
   const entries = (
     await inspectTree(path.join(project, 'upstream', 'pstack', 'skills'))
   ).filter((entry) => /^[^/]+\/SKILL\.md$/.test(entry.path));
-  assert.equal(entries.length, 59);
+  assert.equal(entries.length, 60);
   let explicit = 0;
   for (const entry of entries) {
     const upstream = await readFile(
@@ -725,5 +725,5 @@ test('Codex invocation metadata mirrors all 58 upstream explicit-only flags with
       );
     }
   }
-  assert.equal(explicit, 58);
+  assert.equal(explicit, 59);
 });

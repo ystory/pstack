@@ -94,6 +94,7 @@ The default answer is `$pstack-codex:poteto-mode`, which runs most of the others
 | Turn their own working habits into a personal mode skill | [`$pstack-codex:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`$pstack-codex:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`$pstack-codex:correct`](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`$pstack-codex:no-prose`](../no-prose/SKILL.md) |
 | Build a page whose buttons wake a Grok Bot over a webhook | [`$pstack-codex:make-bot-ui`](../make-bot-ui/SKILL.md) |
 | Find their way around pstack | `$pstack-codex:poteto-help` |
 
@@ -106,6 +107,7 @@ Close calls:
 - `$pstack-codex:interrogate` reviews the diff. `$pstack-codex:blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `$pstack-codex:recall` rebuilds context across recent chats. `$pstack-codex:ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - `$pstack-codex:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+- `$pstack-codex:correct` starts from recurring agent mistakes and encodes fixes. `$pstack-codex:no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Companion bindings:
 

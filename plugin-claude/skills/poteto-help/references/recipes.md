@@ -7,6 +7,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/pstack-cc:poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
 - `/pstack-cc:in-your-own-words <long or messy ask>`
 - `/pstack-cc:sharpen <the prompt you're about to send>`
+- `/pstack-cc:reframe <what you're building, in your own words>`
 - `/pstack-cc:poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /pstack-cc:how to understand <subsystem>. then use /pstack-cc:why to find out why it broke recently.`
 - `/pstack-cc:recall my work on <topic> from last week, then read <issue>.`
@@ -34,6 +35,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 ## Review and ship
 
 - `/pstack-cc:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
+- `/pstack-cc:no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
 - `/pstack-cc:create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/pstack-cc:maintain-formal-verification-skill`.
 - `/pstack-cc:swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/pstack-cc:poteto-mode open the pr. small ordered commits, evidence in the description.`

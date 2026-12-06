@@ -241,7 +241,7 @@ index 446342c..1fb1254 100644
  
  ## Create the webhook routine
 diff --git a/skills/poteto-help/SKILL.md b/skills/poteto-help/SKILL.md
-index f69ac35..8e35fb9 100644
+index 62d7b73..8e35fb9 100644
 --- a/skills/poteto-help/SKILL.md
 +++ b/skills/poteto-help/SKILL.md
 @@ -1,6 +1,6 @@
@@ -252,7 +252,7 @@ index f69ac35..8e35fb9 100644
  disable-model-invocation: true
  ---
  
-@@ -8,118 +8,114 @@ disable-model-invocation: true
+@@ -8,120 +8,114 @@ disable-model-invocation: true
  
  Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
  
@@ -367,6 +367,7 @@ index f69ac35..8e35fb9 100644
 -| Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |
 -| Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |
 -| Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |
+-| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/no-prose`](../no-prose/SKILL.md) |
 -| Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |
 -| Find their way around pstack | `/poteto-help` |
 +| Do any non-trivial task with rigor | [`$pstack-codex:poteto-mode`](../poteto-mode/SKILL.md) |
@@ -413,6 +414,7 @@ index f69ac35..8e35fb9 100644
 -- `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 -- `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 -- `/figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+-- `/correct` starts from recurring agent mistakes and encodes fixes. `/no-prose` audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 +- `$pstack-codex:how` explains what the code does. `$pstack-codex:why` explains the reasons. `$pstack-codex:teach` runs one or both and explains the result plainly.
 +- `$pstack-codex:arena` gives every worker the same brief and merges the best parts. `$pstack-codex:swarm` splits work into slices or a race and returns one report.
 +- `$pstack-codex:architect` implements right after it settles the design. Add "with checkpoint" to review the design before it writes code.
@@ -437,7 +439,7 @@ index f69ac35..8e35fb9 100644
  
  - "babysit this pr" or "check on pr 123" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.
  - "land the stack" runs Shipping.
-@@ -128,32 +124,32 @@ Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slas
+@@ -130,32 +124,32 @@ Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slas
  - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
  - "run the eval playbook" runs Eval.
  
@@ -508,16 +510,17 @@ index 6b72b2e..4f73dea 100644
  - Pre-answer what the agent would stop for, such as "don't ask me before committing".
  - Ask for a decision log to audit later.
 diff --git a/skills/poteto-help/references/recipes.md b/skills/poteto-help/references/recipes.md
-index cc7a4e6..97a754a 100644
+index e2cebc3..97a754a 100644
 --- a/skills/poteto-help/references/recipes.md
 +++ b/skills/poteto-help/references/recipes.md
-@@ -4,48 +4,48 @@ Swap in the real paths, skills, and done checks. Informal wording works.
+@@ -4,50 +4,48 @@ Swap in the real paths, skills, and done checks. Informal wording works.
  
  ## Understand
  
 -- `/poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
 -- `/in-your-own-words <long or messy ask>`
 -- `/sharpen <the prompt you're about to send>`
+-- `/reframe <what you're building, in your own words>`
 -- `/poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 -- `use /how to understand <subsystem>. then use /why to find out why it broke recently.`
 -- `/recall my work on <topic> from last week, then read <issue>.`
@@ -565,6 +568,7 @@ index cc7a4e6..97a754a 100644
  ## Review and ship
  
 -- `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
+-- `/no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
 -- `/create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: `/maintain-formal-verification-skill`.
 -- `/swarm check every package under <dir> against its check script. one worker per package. one report.`
 -- `/poteto-mode open the pr. small ordered commits, evidence in the description.`

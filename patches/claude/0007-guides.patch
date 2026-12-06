@@ -900,7 +900,7 @@ index d292150..b34dfd3 100644
  Don't memorize the list. Skim it now, then come back when you catch the agent doing something a name here would have prevented. That's how the vocabulary sticks.
  
 diff --git a/docs/guide/09-make-it-yours.md b/docs/guide/09-make-it-yours.md
-index 92ed39b..665985a 100644
+index b43de18..4626859 100644
 --- a/docs/guide/09-make-it-yours.md
 +++ b/docs/guide/09-make-it-yours.md
 @@ -4,33 +4,33 @@ poteto-mode is one person's style. The playbooks, routing, and model roles under
@@ -945,7 +945,7 @@ index 92ed39b..665985a 100644
  
  When you correct agents for the same mistake again and again, the fix belongs in the repo, not in your next prompt. Rank the options by how well they hold:
  
-@@ -39,50 +39,50 @@ When you correct agents for the same mistake again and again, the fix belongs in
+@@ -39,15 +39,15 @@ When you correct agents for the same mistake again and again, the fix belongs in
  3. Catch it with a test.
  4. Write it down as a doc or agent rule. Nothing fails when an agent skips a rule, so this comes last.
  
@@ -962,8 +962,9 @@ index 92ed39b..665985a 100644
 -Run it with no argument and it finds the classes from history on its own. `/reflect` and `/correct` split the work. `/reflect` improves skills from one session. `/correct` changes the repo so a mistake class can't come back. Pair it with `/architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
 +Run it with no argument and it finds the classes from history on its own. `/pstack-cc:reflect` and `/pstack-cc:correct` split the work. `/pstack-cc:reflect` improves skills from one session. `/pstack-cc:correct` changes the repo so a mistake class can't come back. Pair it with `/pstack-cc:architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
  
- ## Author a focused skill
+ ## Prune agent-facing prose with `/no-prose`
  
+@@ -64,35 +64,35 @@ Run it with no argument and it finds the classes from history on its own. `/refl
  When you already know the workflow you want to capture:
  
  ```text
@@ -1007,7 +1008,7 @@ index 92ed39b..665985a 100644
  ```
  
  Asking for the eval up front keeps the edit honest. A fix written from one bad session tends to overfit that session, and over many edits the skill drifts. The eval catches the drift before it ships.
-@@ -91,9 +91,9 @@ The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) is built around
+@@ -101,9 +101,9 @@ The [Eval playbook](../../skills/poteto-mode/playbooks/eval.md) is built around
  
  Read every output yourself before accepting the verdict. If you disagree with the judge, suspect the rubric before you suspect your judgment.
  

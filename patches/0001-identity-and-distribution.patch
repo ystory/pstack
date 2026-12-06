@@ -1,5 +1,5 @@
 diff --git a/.cursor-plugin/plugin.json b/.cursor-plugin/plugin.json
-index eb557d8..3a17a49 100644
+index 5d0e628..3a17a49 100644
 --- a/.cursor-plugin/plugin.json
 +++ b/.cursor-plugin/plugin.json
 @@ -1,13 +1,13 @@
@@ -7,7 +7,7 @@ index eb557d8..3a17a49 100644
 -	"name": "pstack",
 +	"name": "pstack-codex",
  	"displayName": "pstack",
--	"version": "0.15.50",
+-	"version": "0.15.51",
 +	"version": "0.1.0-dev.0",
  	"description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
  	"author": {
@@ -48,7 +48,7 @@ index 0000000..aeaee7a
 +
 +You can choose model roles and connected tools, limit the context supplied to a task, change tool permissions, remove local run files, and uninstall the plugin. Use the relevant provider's controls for information already sent to that service. For questions about this notice, contact the maintainers through [GitHub issues](https://github.com/ystory/pstack/issues); keep private task data and credentials out of public reports.
 diff --git a/README.md b/README.md
-index cbf5488..da0e4eb 100644
+index 487a3e1..13d8f6d 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,8 +1,12 @@
@@ -167,7 +167,7 @@ index cbf5488..da0e4eb 100644
  ```
  
  <details>
-@@ -123,41 +125,41 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
+@@ -123,42 +125,42 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
  
  | skill | use it when |
  |---|---|
@@ -195,21 +195,6 @@ index cbf5488..da0e4eb 100644
 -| [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. detects your models and writes a config rule. |
 -| [`/reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 -| [`/correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
--| [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
--| [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
--| [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
--| [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
--| [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
--| [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
--| [`/show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
--| [`/create-verification-skill`](./skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
--| [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
--| [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
--| [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code. |
--| [`/statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
--| [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
--| [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
--| [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
 +| [`$pstack-codex:how`](./skills/how/SKILL.md) | you want a walkthrough of how a subsystem works. |
 +| [`$pstack-codex:why`](./skills/why/SKILL.md) | you want to know why something was built this way. answers from the record, not the code: the commits and pr discussions that introduced it and each later change, and other sources when that trail is thin. cites what the authors wrote, marks its own inferences, and says what the record does not answer. |
 +| [`$pstack-codex:recall`](./skills/recall/SKILL.md) | you're starting or resuming work and want your recent context on a topic rebuilt from your own chat history and the shared record, handed back as a tight current-state brief. |
@@ -225,6 +210,22 @@ index cbf5488..da0e4eb 100644
 +| [`$pstack-codex:setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. detects your models and writes a config rule. |
 +| [`$pstack-codex:reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |
 +| [`$pstack-codex:correct`](./skills/correct/SKILL.md) | you keep correcting agents for the same mistakes. mines history for mistake classes, fixes each at the highest level that works (architecture, then types, lint, and ci, then tests, with docs last), and keeps a table pairing each rule with what enforces it. |
+ | [`/no-prose`](./skills/no-prose/SKILL.md) | you want to cut agent-facing markdown bloat. inventories docs, rules, and skills, replaces enforceable claims with code, types, lints, or tests, deletes dead prose, and drops surviving text that fails blinded ablation. |
+-| [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
+-| [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
+-| [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
+-| [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
+-| [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
+-| [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
+-| [`/show-me-your-work`](./skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
+-| [`/create-verification-skill`](./skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
+-| [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
+-| [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
+-| [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | code your formal verification covers has changed since it was last checked. updates the model, harness, or properties to match the code, reruns, and says whether each failure is drift in the verification or a bug in the code. |
+-| [`/statechart`](./skills/statechart/SKILL.md) | someone who owns the behavior or proof needs to see it, not read a spec. checks a tla+ model or a lean 4 proof, draws it as mermaid, marks each rule break or unproven gap, and gives the shortest path to each one. |
+-| [`/unslop`](./skills/unslop/SKILL.md) | you're cleaning up writing. removes AI tells. |
+-| [`/bro`](./skills/bro/SKILL.md) | you want the last message restated in plain human language, no jargon. |
+-| [`/technical-writing`](./skills/technical-writing/SKILL.md) | layered doc standard (Diátaxis + Google developer style + STE + Global English) for docs, RFCs, readmes, PR descriptions, commit messages. |
 +| [`$pstack-codex:teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 +| [`$pstack-codex:tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 +| [`$pstack-codex:benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
@@ -243,7 +244,7 @@ index cbf5488..da0e4eb 100644
  
  </details>
  
-@@ -165,60 +167,60 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
+@@ -166,61 +168,61 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
  
  ### examples
  
@@ -303,10 +304,11 @@ index cbf5488..da0e4eb 100644
 +reflect:           $pstack-codex:reflect that took too long. capture what we learned so the next run doesn't
                     repeat it.
 -correct:           /correct
++correct:           $pstack-codex:correct
+ no-prose:          /no-prose
 -show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
 -automate-me:       /automate-me
 -help:              /poteto-help which skill should i use to review this branch?
-+correct:           $pstack-codex:correct
 +show-me-your-work: $pstack-codex:show-me-your-work keep a decision trail i can review when i'm back.
 +automate-me:       $pstack-codex:automate-me
 +help:              $pstack-codex:poteto-help which skill should i use to review this branch?
@@ -330,7 +332,7 @@ index cbf5488..da0e4eb 100644
  
  ## principles
  
-@@ -256,35 +258,27 @@ twenty-four short skills, one principle each. `poteto-mode` indexes them inline
+@@ -258,35 +260,27 @@ twenty-four short skills, one principle each. `poteto-mode` indexes them inline
  
  </details>
  
@@ -457,14 +459,14 @@ index 0000000..e030790
 +OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 +SOFTWARE.
 diff --git a/plugin.json b/plugin.json
-index 1e3a086..13a04dc 100644
+index 23a5e84..13a04dc 100644
 --- a/plugin.json
 +++ b/plugin.json
 @@ -1,13 +1,13 @@
  {
    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 -  "name": "pstack",
--  "version": "0.15.50",
+-  "version": "0.15.51",
 +  "name": "pstack-codex",
 +  "version": "0.1.0-dev.20",
    "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",

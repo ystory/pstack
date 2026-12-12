@@ -2225,3 +2225,112 @@ test('mixed executor efforts retain catalog capabilities, reject efforts above x
     savedAboveXhigh,
   );
 });
+
+test('Codex catalog entries keep unknown efforts while budgets and writes stay on the known ladder', async (t) => {
+  const f = await fixture(t);
+  const astraEfforts = [
+    'low',
+    'medium',
+    'high',
+    'xhigh',
+    'max',
+    'ultra',
+    'persistent',
+  ];
+  await writeFile(
+    f.catalog,
+    JSON.stringify({
+      models: [
+        f.catalogValue.models[0],
+        {
+          executor: 'codex',
+          model: 'gpt-6.3-astra',
+          supportedReasoningEfforts: astraEfforts.map((reasoningEffort) => ({
+            reasoningEffort,
+          })),
+        },
+      ],
+    }),
+  );
+  assert.deepEqual(
+    f
+      .models('catalog', '--input', f.catalog)
+      .models.find((entry) => entry.model === 'gpt-6.3-astra'),
+    {
+      executor: 'codex',
+      model: 'gpt-6.3-astra',
+      supportedReasoningEfforts: astraEfforts,
+    },
+  );
+
+  const saved = await f.save({
+    roles: {
+      'bug-fix': {
+        executor: 'codex',
+        model: 'gpt-6.3-astra',
+        reasoningEffort: 'high',
+      },
+    },
+  });
+  const budget = f.models(
+    'budget',
+    '--budget',
+    'large',
+    '--catalog',
+    f.catalog,
+  );
+  assert.deepEqual(budget.config.roles['bug-fix'], {
+    executor: 'codex',
+    model: 'gpt-6.3-astra',
+    reasoningEffort: 'xhigh',
+  });
+  assert.deepEqual(budget.needsChoice, []);
+
+  const before = await readFile(saved.file);
+  for (const reasoningEffort of ['persistent', 'max', 'ultra']) {
+    await writeFile(
+      f.input,
+      JSON.stringify({
+        roles: {
+          'bug-fix': {
+            executor: 'codex',
+            model: 'gpt-6.3-astra',
+            reasoningEffort,
+          },
+        },
+      }),
+    );
+    const rejected = f.invoke('models.mjs', [
+      'write',
+      '--input',
+      f.input,
+      '--catalog',
+      f.catalog,
+      '--expected-hash',
+      saved.sha256!,
+    ]);
+    assert.equal(rejected.status, 1, reasoningEffort);
+    assert.deepEqual(await readFile(saved.file), before);
+  }
+
+  for (const entry of [
+    { ...f.catalogValue.models[0], supportedReasoningEfforts: ['persistent'] },
+    {
+      executor: 'codex',
+      model: 'gpt-6.3-astra',
+      supportedReasoningEfforts: [{ reasoningEffort: '' }],
+    },
+    {
+      executor: 'codex',
+      model: 'gpt-6.3-astra',
+      supportedReasoningEfforts: [{}],
+    },
+  ]) {
+    await writeFile(f.catalog, JSON.stringify({ models: [entry] }));
+    assert.equal(
+      f.invoke('models.mjs', ['catalog', '--input', f.catalog]).status,
+      1,
+      JSON.stringify(entry),
+    );
+  }
+});

@@ -1555,3 +1555,109 @@ test('the new state identity never imports an old installation preference file',
     bytes,
   );
 });
+
+test('Codex catalog keeps unknown efforts while writes accept only known efforts at xhigh or below', async (t) => {
+  const f = await fixture(t);
+  const astraEfforts = [
+    'low',
+    'medium',
+    'high',
+    'xhigh',
+    'max',
+    'ultra',
+    'persistent',
+  ];
+  await writeFile(
+    f.catalog,
+    JSON.stringify({
+      models: [
+        { model: 'gpt-6.3-astra', supportedReasoningEfforts: astraEfforts },
+      ],
+    }),
+  );
+  assert.deepEqual(f.run('catalog', '--input', f.catalog).models, [
+    { model: 'gpt-6.3-astra', supportedReasoningEfforts: astraEfforts },
+  ]);
+
+  const write = (entry: Entry, expectedHash: string, ...extra: string[]) =>
+    writeFile(
+      f.input,
+      JSON.stringify({
+        schemaVersion: 1,
+        budget: 'large',
+        roles: { 'bug-fix': [entry] },
+      }),
+    ).then(() =>
+      f.invoke(
+        'write',
+        '--input',
+        f.input,
+        '--catalog',
+        f.catalog,
+        '--expected-hash',
+        expectedHash,
+        ...extra,
+      ),
+    );
+  const refused = [
+    [
+      { model: 'gpt-6.3-astra', reasoningEffort: 'persistent' },
+      /Unsupported reasoning effort for codex: persistent/,
+    ],
+    [
+      {
+        executor: 'codex' as const,
+        model: 'gpt-6.3-astra',
+        reasoningEffort: 'persistent',
+      },
+      /Unsupported reasoning effort for codex: persistent/,
+    ],
+    [
+      { model: 'gpt-6.3-astra', reasoningEffort: 'max' },
+      /max for bug-fix is above xhigh/,
+    ],
+    [
+      { model: 'gpt-6.3-astra', reasoningEffort: 'ultra' },
+      /ultra for bug-fix is above xhigh/,
+    ],
+  ] as const;
+
+  for (const [entry, message] of refused)
+    for (const extra of [[], ['--dry-run']]) {
+      const rejected = await write(entry, 'absent', ...extra);
+      assert.equal(rejected.status, 1, JSON.stringify(entry));
+      assert.match(rejected.stderr, message);
+      await assert.rejects(stat(f.file), { code: 'ENOENT' });
+    }
+
+  const saved = await f.save({
+    roles: { 'bug-fix': [{ model: 'gpt-6.3-astra', reasoningEffort: 'high' }] },
+  });
+  const budget = f.run('budget', '--budget', 'large', '--catalog', f.catalog);
+  assert.deepEqual(budget.config.roles['bug-fix'], [
+    { model: 'gpt-6.3-astra', reasoningEffort: 'xhigh' },
+  ]);
+  assert.deepEqual(budget.needsChoice, []);
+
+  const before = await readFile(f.file);
+  for (const [entry, message] of refused)
+    for (const extra of [[], ['--dry-run']]) {
+      const rejected = await write(entry, saved.sha256!, ...extra);
+      assert.equal(rejected.status, 1, JSON.stringify(entry));
+      assert.match(rejected.stderr, message);
+      assert.deepEqual(await readFile(f.file), before);
+    }
+
+  const accepted = await f.save(
+    {
+      roles: {
+        'bug-fix': [{ model: 'gpt-6.3-astra', reasoningEffort: 'xhigh' }],
+      },
+    },
+    saved.sha256!,
+  );
+  assert.deepEqual(f.run('resolve', '--role', 'bug-fix').entries, [
+    { model: 'gpt-6.3-astra', reasoningEffort: 'xhigh' },
+  ]);
+  assert.equal(accepted.changed, true);
+});

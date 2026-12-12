@@ -1,0 +1,31 @@
+diff --git a/plugin.json b/plugin.json
+index 7927829..41eb885 100644
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "pstack-codex",
+-  "version": "0.1.0-dev.25",
++  "version": "0.1.0-dev.26",
+   "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+   "author": {
+     "name": "Lauren Tan"
+diff --git a/skills/setup-pstack/scripts/models.mjs b/skills/setup-pstack/scripts/models.mjs
+index fe103b7..8e5d3f0 100644
+--- a/skills/setup-pstack/scripts/models.mjs
++++ b/skills/setup-pstack/scripts/models.mjs
+@@ -356,6 +356,13 @@ function validateCatalog(config, catalog) {
+         throw new Error(
+           `Reasoning effort ${entry.reasoningEffort} for ${role} is above xhigh; pstack runs roles at xhigh or below.`,
+         );
++      if (
++        executorFor(entry) === 'codex' &&
++        !efforts.includes(entry.reasoningEffort)
++      )
++        throw new Error(
++          `Unsupported reasoning effort for codex: ${entry.reasoningEffort}`,
++        );
+       const supported = detected.get(modelKey(entry));
+       if (!supported)
+         throw new Error(

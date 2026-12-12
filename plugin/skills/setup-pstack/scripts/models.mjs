@@ -356,6 +356,13 @@ function validateCatalog(config, catalog) {
         throw new Error(
           `Reasoning effort ${entry.reasoningEffort} for ${role} is above xhigh; pstack runs roles at xhigh or below.`,
         );
+      if (
+        executorFor(entry) === 'codex' &&
+        !efforts.includes(entry.reasoningEffort)
+      )
+        throw new Error(
+          `Unsupported reasoning effort for codex: ${entry.reasoningEffort}`,
+        );
       const supported = detected.get(modelKey(entry));
       if (!supported)
         throw new Error(

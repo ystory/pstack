@@ -1,0 +1,29 @@
+diff --git a/.claude-plugin/plugin.json b/.claude-plugin/plugin.json
+index 8a4a558..511d0ed 100644
+--- a/.claude-plugin/plugin.json
++++ b/.claude-plugin/plugin.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "pstack-cc",
+-  "version": "0.1.0-dev.49",
++  "version": "0.1.0-dev.50",
+   "description": "Unofficial Claude Code adaptation of Lauren Tan's pstack with setup-selected Claude and Codex workers.",
+   "author": {
+     "name": "pstack contributors"
+diff --git a/skills/setup-pstack/scripts/models.mjs b/skills/setup-pstack/scripts/models.mjs
+index 37866b4..7adb317 100644
+--- a/skills/setup-pstack/scripts/models.mjs
++++ b/skills/setup-pstack/scripts/models.mjs
+@@ -237,8 +237,10 @@ export function normalizeCatalog(input, native, agyCatalog) {
+       aliases.has(model) ||
+       !Array.isArray(supportedReasoningEfforts) ||
+       !supportedReasoningEfforts.length ||
+-      supportedReasoningEfforts.some(
+-        (effort) => !executorEfforts[executor].has(effort),
++      supportedReasoningEfforts.some((effort) =>
++        executor === 'codex'
++          ? typeof effort !== 'string' || !effort.trim()
++          : !executorEfforts[executor].has(effort),
+       )
+     )
+       throw new Error(

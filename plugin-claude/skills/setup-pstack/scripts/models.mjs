@@ -237,8 +237,10 @@ export function normalizeCatalog(input, native, agyCatalog) {
       aliases.has(model) ||
       !Array.isArray(supportedReasoningEfforts) ||
       !supportedReasoningEfforts.length ||
-      supportedReasoningEfforts.some(
-        (effort) => !executorEfforts[executor].has(effort),
+      supportedReasoningEfforts.some((effort) =>
+        executor === 'codex'
+          ? typeof effort !== 'string' || !effort.trim()
+          : !executorEfforts[executor].has(effort),
       )
     )
       throw new Error(
